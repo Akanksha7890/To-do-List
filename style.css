@@ -1,0 +1,81 @@
+ :root{
+      --bg:#0f1420; --card:#151c2c; --muted:#8aa0b2; --text:#e7eff6; --accent:#5aa9e6;
+      --accent-2:#7fd1ae; --danger:#ff6b6b; --warn:#f7b267; --ok:#6ee7b7;
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Noto Sans",sans-serif;
+      background:linear-gradient(180deg,#0d1320, #0f1420 25%, #0f1420);
+      color:var(--text); min-height:100dvh; display:grid; place-items:start;
+    }
+    .wrap{
+      width:min(100%,980px); margin-inline:auto; padding:24px 16px 48px;
+    }
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px;
+    }
+    h1{font-size:clamp(20px,3.5vw,34px); margin:0; letter-spacing:.5px}
+    .count{font-size:14px; color:var(--muted)}
+    .card{
+      background:var(--card); border:1px solid #22314a; border-radius:var(--radius);
+      padding:16px; box-shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+    .row{display:flex; gap:10px; flex-wrap:wrap}
+    input[type="text"], input[type="date"], select{
+      background:#0e1522; color:var(--text); border:1px solid #24324a; outline:none;
+      padding:12px 12px; border-radius:12px; min-width:0; width:100%;
+    }
+    input[type="text"]::placeholder{color:#7f93a6}
+    button{
+      border:0; padding:12px 14px; border-radius:12px; cursor:pointer; font-weight:600;
+    }
+    .btn{background:var(--accent); color:#07111d}
+    .btn:disabled{opacity:.6; cursor:not-allowed}
+    .btn-ghost{background:transparent; color:var(--muted)}
+    .btn-danger{background:var(--danger); color:#210909}
+    .btn-outline{background:transparent; border:1px solid #2b3b57; color:var(--text)}
+    .toolbar{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+    .filters{display:flex; gap:6px; flex-wrap:wrap}
+    .chip{
+      padding:8px 10px; border-radius:999px; border:1px solid #2b3b57; background:#0e1522; color:var(--text);
+      font-size:13px; cursor:pointer; user-select:none;
+    }
+    .chip.active{border-color:var(--accent); outline:2px solid rgba(90,169,230,.35)}
+    ul#list{list-style:none; margin:16px 0 0; padding:0; display:grid; gap:10px}
+    .item{
+      display:grid; grid-template-columns:auto 1fr auto; gap:10px; align-items:center;
+      background:#0e1522; border:1px solid #22314a; border-radius:14px; padding:12px;
+    }
+    .item.completed{opacity:.8}
+    .left{display:flex; align-items:center; gap:10px; min-width:0}
+    .title{
+      font-size:15px; line-height:1.3; word-break:break-word;
+    }
+    .title.completed{text-decoration:line-through; color:#9eb0bf}
+    .meta{font-size:12px; color:var(--muted)}
+    .badge{
+      padding:2px 8px; border-radius:999px; font-size:11px; border:1px solid #2b3b57; margin-left:8px;
+    }
+    .prio-high{background:rgba(255,107,107,.12); border-color:rgba(255,107,107,.45); color:#ffb3b3}
+    .prio-med{background:rgba(247,178,103,.12); border-color:rgba(247,178,103,.45); color:#ffd7a8}
+    .prio-low{background:rgba(111,231,183,.12); border-color:rgba(111,231,183,.45); color:#c8ffe6}
+    .actions{display:flex; align-items:center; gap:6px}
+    .icon-btn{
+      background:transparent; border:1px solid #2b3b57; padding:8px; border-radius:10px; color:var(--text);
+    }
+    .error{
+      margin-top:8px; font-size:13px; color:#ffd1d1; background:rgba(255,107,107,.12);
+      border:1px solid rgba(255,107,107,.45); padding:8px 10px; border-radius:10px; display:none;
+    }
+    .toast{
+      position:fixed; right:16px; bottom:16px; background:#102033; border:1px solid #2b3b57; color:var(--text);
+      padding:10px 14px; border-radius:12px; box-shadow:0 10px 25px rgba(0,0,0,.35); opacity:0; transform:translateY(10px);
+      transition:.25s ease; pointer-events:none; z-index:10;
+    }
+    .toast.show{opacity:1; transform:translateY(0)}
+    .foot-note{margin:14px 2px; color:var(--muted); font-size:12px}
+    @media (min-width:740px){
+      .row .grow{flex:1}
+      input[type="text"].grow{min-width:360px}
+    }

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <div class="wrap">
+    <header>
+      <div>
+        <h1>✅ To-Do List</h1>
+        <div class="count" id="count">0 items • 0 remaining</div>
+      </div>
+      <button id="clearDone" class="btn-outline" title="Remove all completed tasks">Clear Completed</button>
+    </header>
+
+    <section class="card" aria-labelledby="addTaskHeader">
+      <h2 id="addTaskHeader" style="margin:0 0 10px;font-size:16px;color:var(--muted)">Add a new task</h2>
+      <div class="row">
+        <input id="taskInput" class="grow" type="text" placeholder="What do you need to do?" aria-label="Task title" />
+        <select id="priority" aria-label="Priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+        <input id="due" type="date" aria-label="Due date" />
+        <button id="addBtn" class="btn" aria-label="Add task">Add</button>
+      </div>
+      <div id="error" class="error" role="alert"></div>
+      <div class="toolbar">
+        <div class="filters" role="tablist" aria-label="Filter tasks">
+          <button class="chip active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="chip" data-filter="active" role="tab" aria-selected="false">Active</button>
+          <button class="chip" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+        </div>
+        <div class="row" style="margin-left:auto; gap:8px">
+          <input id="search" type="text" placeholder="Search…" aria-label="Search tasks" />
+          <button id="saveExport" class="btn-ghost" title="Download a JSON backup">Export</button>
+          <input id="importFile" type="file" accept="application/json" style="display:none" />
+          <button id="importBtn" class="btn-ghost" title="Import from JSON">Import</button>
+        </div>
+      </div>
+    </section>
+
+    <ul id="list" aria-live="polite"></ul>
+    <p class="foot-note">Tip: Double-click a task to edit. Press Enter to save, Esc to cancel.</p>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Saved</div>
+<script src="script.js"></script>
+</body>
+</html>
